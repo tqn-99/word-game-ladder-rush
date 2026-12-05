@@ -153,7 +153,9 @@ export function createRenderer(canvas) {
       roundRect(24, y, w * frac, 12, 6);
       context.fill();
     }
-    text(`⏱ ${Math.ceil(round.timeLeft)}s`, FIELD.width - 24, y + 10, 16, frac < 0.25 ? PALETTE.bad : PALETTE.muted, 'right', true);
+    // The label sits at the bar's left end: right-aligned at the far edge it
+    // ran past the field in screenshots and the "90s" came out clipped.
+    text(`⏱ ${Math.ceil(round.timeLeft)}s`, 24, y + 10, 16, frac < 0.25 ? PALETTE.bad : PALETTE.muted, 'left', true);
   }
 
   function drawLadder(round) {
@@ -290,14 +292,19 @@ export function createRenderer(canvas) {
     text('A word-ladder race. One letter per step. Some letters are locked.', FIELD.width / 2, 300, 24, PALETTE.text, 'center');
     text('BAKE → BONE  •  SMART → STONE  •  BETTER → MASTER', FIELD.width / 2, 340, 24, PALETTE.muted, 'center', true);
     // A sample ladder, so the idea reads before a single key is pressed.
-    drawTiles('BAKE', FIELD.width / 2 - 2 * (TILE + GAP), 380, TILE, { locked: [0], center: false });
-    drawTiles('BARE', FIELD.width / 2 - 2 * (TILE + GAP), 380 + TILE + GAP, TILE, { locked: [0], changed: 1 });
-    drawTiles('BORE', FIELD.width / 2 - 2 * (TILE + GAP), 380 + 2 * (TILE + GAP), TILE, { locked: [0], changed: 1 });
-    drawTiles('BONE', FIELD.width / 2 - 2 * (TILE + GAP), 380 + 3 * (TILE + GAP), TILE, { locked: [0], changed: 2, fill: PALETTE.tileTarget });
-    text('🔒 locked  •  orange = the letter that changed  •  green = the target', FIELD.width / 2, 380 + 4 * (TILE + GAP) + 8, 18, PALETTE.faint, 'center');
-    text('Type letters, Enter to climb. Space arms the wild. 90 seconds a round.', FIELD.width / 2, 380 + 4 * (TILE + GAP) + 40, 20, PALETTE.text, 'center');
-    text(`BEST ${Math.max(best, 0)}`, FIELD.width / 2, 380 + 4 * (TILE + GAP) + 76, 20, PALETTE.muted, 'center', true);
-    text('Press SPACE or click to start', FIELD.width / 2, FIELD.height - 36, 24, PALETTE.accent, 'center', true);
+    // The foot of the screen is re-spaced so no two lines collide: the old
+    // layout stacked the controls, the start prompt and the best score on
+    // top of each other, and the best score (always 0 here) said nothing,
+    // so it is dropped in favour of the volume line.
+    const ladderTop = 356;
+    drawTiles('BAKE', FIELD.width / 2 - 2 * (TILE + GAP), ladderTop, TILE, { locked: [0], center: false });
+    drawTiles('BARE', FIELD.width / 2 - 2 * (TILE + GAP), ladderTop + TILE + GAP, TILE, { locked: [0], changed: 1 });
+    drawTiles('BORE', FIELD.width / 2 - 2 * (TILE + GAP), ladderTop + 2 * (TILE + GAP), TILE, { locked: [0], changed: 1 });
+    drawTiles('BONE', FIELD.width / 2 - 2 * (TILE + GAP), ladderTop + 3 * (TILE + GAP), TILE, { locked: [0], changed: 2, fill: PALETTE.tileTarget });
+    text('🔒 locked  •  orange = the letter that changed  •  green = the target', FIELD.width / 2, ladderTop + 4 * (TILE + GAP) + 8, 18, PALETTE.faint, 'center');
+    text('1,781-WORD DICTIONARY  •  3 LADDERS  •  PAR 11', FIELD.width / 2, ladderTop + 4 * (TILE + GAP) + 36, 20, PALETTE.accent, 'center', true);
+    text('Type letters, Enter to climb. Space arms the wild. 90 seconds a round.', FIELD.width / 2, ladderTop + 4 * (TILE + GAP) + 64, 20, PALETTE.text, 'center');
+    text('Press SPACE or click to start', FIELD.width / 2, FIELD.height - 16, 22, PALETTE.accent, 'center', true);
   }
 
   function drawRoundClear(state) {

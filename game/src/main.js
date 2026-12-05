@@ -2,8 +2,8 @@
 // and the renderer paints what is there. The game moves between five screens:
 // title, play, paused, round clear and game over.
 //
-// ?seed=N fixes the game. ?shot=start|play|end (with &seed=N) stages that
-// scene instead of running the loop, paints it twice and sets
+// ?seed=N fixes the game. ?shot=title|start|play|round3|end (with &seed=N)
+// stages that scene instead of running the loop, paints it twice and sets
 // window.__shotReady for a screenshot.
 import { BEST_KEY } from './config.js';
 import { createRandom } from './random.js';
